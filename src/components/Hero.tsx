@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, FileText, ExternalLink, Mail, GitFork, Link2, Globe, Compass } from 'lucide-react';
+import { ArrowDown, FileText, ExternalLink, Mail, GitFork, Link2, Globe } from 'lucide-react';
 import './Hero.css';
 
 const ROLES = [
@@ -110,12 +110,12 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.65 }}
         >
-          {SOCIALS.map(({ icon: Icon, label, href, newTab }) => (
+          {SOCIALS.map(({ icon: Icon, label, href }) => (
             <a
               key={label}
               href={href}
               className="hero__social-link"
-              target={newTab || href.startsWith('http') ? '_blank' : undefined}
+              target={href.startsWith('http') ? '_blank' : undefined}
               rel="noopener noreferrer"
               aria-label={label}
             >
