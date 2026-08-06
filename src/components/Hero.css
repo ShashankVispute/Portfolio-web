@@ -1,0 +1,223 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* subtle center-left radial ambient glow */
+.hero__glow {
+  position: absolute;
+  width: 900px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 30% 50%,
+    rgba(99, 102, 241, 0.06) 0%,
+    transparent 70%
+  );
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding-top: 130px;
+  padding-bottom: 90px;
+  width: 100%;
+}
+
+/* ── Massive name block matching Deepanshu's website ── */
+.hero__name-block {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+  margin-bottom: 28px;
+  user-select: none;
+}
+
+/* First name: Thin / Light crisp white (e.g. DEEPANSHU / SHASHANK) */
+.hero__name-first {
+  font-family: var(--font-heading);
+  font-size: clamp(3.8rem, 9.5vw, 8.5rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* Last name: Heavy / Extra Bold solid white (e.g. SHARMA / VISPUTE) */
+.hero__name-last {
+  font-family: var(--font-heading);
+  font-size: clamp(4.2rem, 10.5vw, 9.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* ── Subtitle / Description ── */
+.hero__desc {
+  max-width: 580px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* ── Typing role ──────────────────────────────── */
+.hero__role-row {
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 2em;
+}
+
+.hero__role-static {
+  color: var(--text-muted);
+}
+
+.hero__role-typed {
+  color: var(--accent-cyan);
+  display: inline-flex;
+  align-items: center;
+}
+
+.hero__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent-indigo);
+  margin-left: 2px;
+  vertical-align: middle;
+  border-radius: 1px;
+  animation: blink 0.85s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Action buttons ───────────────────────────── */
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+/* ── Social link pills row (Deepanshu style) ── */
+.hero__socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.hero__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  transition:
+    color       var(--transition-fast),
+    border-color var(--transition-fast),
+    background  var(--transition-fast),
+    transform   var(--transition-fast);
+}
+
+.hero__social-link:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ── Stats row ────────────────────────────────── */
+.hero__stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero__stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero__stat-label {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+/* ── Scroll cue ───────────────────────────────── */
+.hero__scroll-cue {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  z-index: 2;
+  transition: color var(--transition-fast);
+}
+
+.hero__scroll-cue:hover {
+  color: var(--accent-indigo);
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 768px) {
+  .hero__content {
+    padding-top: 100px;
+  }
+  .hero__stats {
+    gap: 20px;
+  }
+  .hero__stat-value {
+    font-size: 1.3rem;
+  }
+  .hero__desc {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero__name-first {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+  .hero__name-last {
+    font-size: clamp(3rem, 13vw, 4.5rem);
+  }
+}

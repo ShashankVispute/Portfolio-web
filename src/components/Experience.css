@@ -1,0 +1,172 @@
+.experience__timeline {
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.experience__item {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* Timeline column */
+.experience__line-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 28px;
+}
+
+.experience__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.experience__connector {
+  width: 1px;
+  flex: 1;
+  min-height: 48px;
+  background: linear-gradient(to bottom, rgba(99, 102, 241, 0.3), rgba(99, 102, 241, 0.05));
+  margin: 8px 0;
+}
+
+/* Card */
+.experience__card {
+  flex: 1;
+  padding: 28px;
+  margin-bottom: 28px;
+  border-left: 2px solid var(--exp-color, var(--accent-indigo));
+  border-radius: 0 16px 16px 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.experience__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.experience__role {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.experience__company {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.experience__company svg {
+  color: var(--exp-color, var(--accent-indigo));
+  flex-shrink: 0;
+}
+
+.experience__company-type {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.experience__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.experience__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.experience__meta-item svg {
+  flex-shrink: 0;
+}
+
+/* Bullets */
+.experience__bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.experience__bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.experience__bullet-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+/* Tech pills */
+.experience__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.experience__tech-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 4px;
+  color: var(--accent-indigo);
+}
+
+@media (max-width: 768px) {
+  .experience__item {
+    gap: 16px;
+  }
+  .experience__line-col {
+    display: none;
+  }
+  .experience__card {
+    border-radius: 16px;
+    border-left-width: 2px;
+  }
+  .experience__meta {
+    align-items: flex-start;
+  }
+  .experience__card-top {
+    flex-direction: column;
+  }
+}

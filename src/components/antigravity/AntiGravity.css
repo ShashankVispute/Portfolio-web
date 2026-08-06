@@ -1,0 +1,170 @@
+/* ── Anti-Gravity Physics System ────────────────────────── */
+
+/* Container perspective for 3D transforms */
+.ag-container {
+  perspective: 800px;
+  perspective-origin: 50% 50%;
+  position: relative;
+}
+
+/* Physics-enabled elements */
+[data-physics="float"] {
+  will-change: transform;
+  transform-style: preserve-3d;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+[data-physics="float"]:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+[data-physics="float"]:active {
+  cursor: grabbing;
+}
+
+/* ── Floating Shapes Layer ─────────────────────────────── */
+.ag-shapes-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.ag-shapes-layer [data-physics="float"] {
+  pointer-events: auto;
+}
+
+/* ── Shape Base ────────────────────────────────────────── */
+.ag-shape {
+  display: block;
+  opacity: var(--shape-opacity, 0.15);
+  transition: opacity 0.4s ease;
+}
+
+/* Triangle */
+.ag-shape--triangle {
+  width: 0;
+  height: 0;
+  border-left: calc(var(--size, 32px) / 2) solid transparent;
+  border-right: calc(var(--size, 32px) / 2) solid transparent;
+  border-bottom: var(--size, 32px) solid var(--shape-color, #6366f1);
+  background: transparent;
+  clip-path: none;
+  filter: blur(0.5px);
+}
+
+/* Hexagon */
+.ag-shape--hexagon {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: var(--shape-color, #8b5cf6);
+  filter: blur(0.3px);
+}
+
+/* Circle */
+.ag-shape--circle {
+  border-radius: 50%;
+  background: var(--shape-color, #22d3ee);
+  filter: blur(0.3px);
+}
+
+/* Ring */
+.ag-shape--ring {
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--shape-color, #6366f1);
+  box-sizing: border-box;
+}
+
+/* Diamond */
+.ag-shape--diamond {
+  background: var(--shape-color, #ec4899);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  filter: blur(0.3px);
+}
+
+/* Cross */
+.ag-shape--cross {
+  background: transparent;
+  position: relative;
+}
+
+.ag-shape--cross::before,
+.ag-shape--cross::after {
+  content: '';
+  position: absolute;
+  background: var(--shape-color, #22d3ee);
+  border-radius: 1px;
+}
+
+.ag-shape--cross::before {
+  width: 60%;
+  height: 2px;
+  top: 50%;
+  left: 20%;
+  transform: translateY(-50%);
+}
+
+.ag-shape--cross::after {
+  width: 2px;
+  height: 60%;
+  left: 50%;
+  top: 20%;
+  transform: translateX(-50%);
+}
+
+/* Star Glyph */
+.ag-shape--star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--shape-color, #22d3ee);
+  filter: drop-shadow(0 0 8px var(--shape-color, #22d3ee));
+}
+
+.ag-star-glyph {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Tech Chip */
+.ag-shape--tech-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--shape-color, #6366f1);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  color: var(--shape-color, #6366f1);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.15);
+}
+
+.ag-chip-text {
+  pointer-events: none;
+}
+
+/* ── Reduced Motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  [data-physics="float"] {
+    transform: none !important;
+    will-change: auto;
+    cursor: default;
+    transition: none;
+  }
+
+  .ag-shapes-layer {
+    display: none;
+  }
+}
