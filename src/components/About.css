@@ -1,28 +1,125 @@
 /* ══════════════════════════════════════════════
-   ABOUT  — 3-column split layout
+   ABOUT — Scroll-Morphing Maroon Card Stage
 ══════════════════════════════════════════════ */
-.about {
-  background: var(--bg-primary);
-  overflow: hidden;
+.about-stage {
+  position: relative;
+  height: 220vh;
+  background: transparent;
 }
 
-/* ── 3-column grid ───────────────────────── */
-.about__grid {
-  display: grid;
-  grid-template-columns: 1fr 320px 1fr;
-  gap: 48px;
+.about-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
   align-items: center;
-  min-height: 520px;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 56px;
 }
 
-/* ── LEFT column ─────────────────────────── */
-.about__left {}
+.about-sticky__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Center morphing maroon card ──────────── */
+.about__card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 75% 85% at 55% 65%, #5b0f22 0%, #24040c 55%, #110307 100%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.about__dots-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Giant name text (behind photo) ───────── */
+.about__name-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 32px;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about__name-word {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(4.8rem, 13vw, 13.2rem);
+  line-height: 0.88;
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.about__name-word--2 {
+  margin-left: 5vw;
+}
+
+/* ── Photo (above text, centered) ─────────── */
+.about__photo-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 92%;
+  pointer-events: none;
+}
+
+.about__photo {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  mask-image:         linear-gradient(to bottom, black 72%, transparent 100%);
+  user-select: none;
+}
+
+/* ── Left & Right Revealed Columns ────────── */
+.about__left {
+  position: absolute;
+  left: 32px;
+  width: min(360px, calc(50% - 205px));
+  z-index: 1;
+}
 
 .about__headline {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--text-primary);
 }
@@ -31,59 +128,34 @@
   color: var(--text-secondary);
 }
 
-/* ── CENTER photo card ───────────────────── */
-.about__center {
-  display: flex;
-  justify-content: center;
-}
-
-.about__photo-card {
-  position: relative;
-  width: 310px;
-  border-radius: 20px;
-  overflow: hidden;
-  background: radial-gradient(ellipse 80% 90% at 50% 60%, #4a0a18 0%, #1a0208 70%, #0d0d0d 100%);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-}
-
-.about__photo {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 20px;
-  /* fade bottom */
-  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
-  mask-image:         linear-gradient(to bottom, black 70%, transparent 100%);
-}
-
-/* ── RIGHT column ────────────────────────── */
 .about__right {
+  position: absolute;
+  right: 32px;
+  width: min(380px, calc(50% - 205px));
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
+  z-index: 1;
 }
 
 .about__right-title {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-  line-height: 1.1;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--accent-pink);
 }
 
 .about__desc {
-  font-size: 0.95rem;
-  line-height: 1.75;
+  font-size: 0.94rem;
+  line-height: 1.72;
   color: var(--text-secondary);
-  max-width: 400px;
 }
 
 .about__availability {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   letter-spacing: 0.14em;
   color: var(--accent-pink);
   text-transform: uppercase;
@@ -96,81 +168,35 @@
   flex-wrap: wrap;
 }
 
-/* ── Stats ───────────────────────────────── */
-.about__stats {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255,255,255,0.07);
+/* ── Mobile Fallback (<= 900px) ───────────── */
+.about-mobile {
+  padding: 56px 0 72px;
 }
 
-.about__stat {
+.about-mobile__inner {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
 }
 
-.about__stat-value {
-  font-family: var(--font-heading);
-  font-weight: 900;
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--text-primary);
+.about__card--mobile {
+  width: 100%;
+  max-width: 340px;
+  height: 400px;
+  border-radius: 20px;
+  margin-bottom: 12px;
 }
 
-.about__stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  text-transform: uppercase;
+.about__card--mobile .about__name-word {
+  font-size: clamp(2.8rem, 12vw, 4.2rem);
 }
 
-/* ══════════════════════════════════════════════
-   RESPONSIVE
-══════════════════════════════════════════════ */
-@media (max-width: 1024px) {
-  .about__grid {
-    grid-template-columns: 1fr 280px 1fr;
-    gap: 32px;
-  }
+.about-mobile__inner .about__desc {
+  max-width: 460px;
 }
 
-@media (max-width: 860px) {
-  .about__grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .about__center {
-    order: -1;
-  }
-
-  .about__photo-card {
-    width: 100%;
-    max-width: 340px;
-    margin: 0 auto;
-  }
-
-  .about__headline {
-    text-align: center;
-  }
-
-  .about__right {
-    align-items: center;
-    text-align: center;
-  }
-
-  .about__desc {
-    text-align: center;
-  }
-
-  .about__cta-row {
-    justify-content: center;
-  }
-
-  .about__stats {
-    justify-content: center;
-  }
+.about-mobile__inner .about__cta-row {
+  justify-content: center;
 }
