@@ -17,6 +17,13 @@ import veribluePortals from '../assets/projects/veri-blue/veriblue-portals.png';
 import veriblueCorporate from '../assets/projects/veri-blue/veriblue-corporate.png';
 import veriblueNgo from '../assets/projects/veri-blue/veriblue-ngo.png';
 import veribluePanchayat from '../assets/projects/veri-blue/veriblue-panchayat.jpg';
+import nesyaFir from '../assets/projects/nesya-ai/nesya-fir.jpg';
+import nesyaChat from '../assets/projects/nesya-ai/nesya-chat.jpg';
+import filosStories from '../assets/projects/filos/filos-stories.png';
+import filosExplore from '../assets/projects/filos/filos-explore.jpg';
+import filosThoughts from '../assets/projects/filos/filos-thoughts.png';
+import filosMessages from '../assets/projects/filos/filos-messages.png';
+import filosProfile from '../assets/projects/filos/filos-profile.png';
 import './Projects.css';
 
 interface ProjectImage {
@@ -35,6 +42,7 @@ interface Project {
   mutedColor: string;
   accentColor: string;
   isLight?: boolean;
+  containGallery?: boolean;
   tech: string[];
   stats: { value: string; label: string }[];
   github: string;
@@ -45,7 +53,7 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     id:          'krishi-setu',
-    index:       '01 / 02 · AI',
+    index:       '01 / 04 · AI',
     name:        'Krishi-Setu',
     tagline:     'AI-Powered Agricultural Marketplace',
     description:
@@ -71,7 +79,7 @@ const PROJECTS: Project[] = [
   },
   {
     id:          'veri-blue',
-    index:       '02 / 02 · WEB',
+    index:       '02 / 04 · WEB',
     name:        'Veri-Blue',
     tagline:     'Blockchain-Powered Blue Carbon MRV Platform',
     description:
@@ -97,6 +105,58 @@ const PROJECTS: Project[] = [
       { src: veribluePanchayat, label: 'Panchayat GIS Land Verification' },
     ],
   },
+  {
+    id:          'nesya-ai',
+    index:       '03 / 04 · AI',
+    name:        'NESYA AI',
+    tagline:     'Neuro-Symbolic Generative AI Agent for FIR Drafting',
+    description:
+      'Built an AI legal-decision-support agent that drafts FIRs from complaints, combining LLM understanding with symbolic reasoning; designed a neural layer (NLP entity extraction) and a symbolic reasoning layer mapping inputs to legal sections.',
+    bgColor:     '#0f2d27',
+    textColor:   '#ffffff',
+    mutedColor:  'rgba(255, 255, 255, 0.78)',
+    accentColor: '#34d399',
+    tech: ['Python', 'NLP', 'Prompt Engineering', 'Neuro-Symbolic AI', 'Entity Extraction'],
+    stats: [
+      { value: '2',        label: 'reasoning layers' },
+      { value: 'BNS',      label: 'legal section map' },
+      { value: 'PDF/JSON', label: 'FIR export formats' },
+    ],
+    github: 'https://github.com/ShashankVispute',
+    demo:   'https://github.com/ShashankVispute',
+    images: [
+      { src: nesyaFir,  label: 'Generated FIR & Legal Section Mapping' },
+      { src: nesyaChat, label: 'NESYA Legal FIR Assistant Interface' },
+    ],
+  },
+  {
+    id:             'filos',
+    index:          '04 / 04 · MOBILE',
+    name:           'FILOS',
+    tagline:        'Social Media Mobile Application',
+    description:
+      'Developed a cross-platform social media app inspired by Instagram and TikTok, with reusable UI components, screen navigation and interactive content feeds. Focused on short-form video, user profiles, engagement features (likes, comments, sharing), authentication and secure permission handling.',
+    bgColor:        '#1d266b',
+    textColor:      '#ffffff',
+    mutedColor:     'rgba(255, 255, 255, 0.78)',
+    accentColor:    '#60a5fa',
+    containGallery: true,
+    tech: ['React Native', 'JavaScript', 'Mobile Architecture', 'REST APIs', 'Authentication'],
+    stats: [
+      { value: '5+',   label: 'core app screens' },
+      { value: 'E2E',  label: 'encrypted chats' },
+      { value: 'Cross', label: 'iOS & Android' },
+    ],
+    github: 'https://github.com/ShashankVispute',
+    demo:   'https://filos-global-connect.vercel.app/',
+    images: [
+      { src: filosStories,  label: 'Stories & Global Feed' },
+      { src: filosExplore,  label: 'Explore Content Grid' },
+      { src: filosThoughts, label: 'Thoughts & Engagement' },
+      { src: filosMessages, label: 'E2E Messages & AI Companion' },
+      { src: filosProfile,  label: 'User Profile & Media Tabs' },
+    ],
+  },
 ];
 
 const cardVariants: Variants = {
@@ -104,7 +164,15 @@ const cardVariants: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } },
 };
 
-function ProjectGallery({ images, projectName }: { images: ProjectImage[]; projectName: string }) {
+function ProjectGallery({
+  images,
+  projectName,
+  contain = false,
+}: {
+  images: ProjectImage[];
+  projectName: string;
+  contain?: boolean;
+}) {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -133,7 +201,7 @@ function ProjectGallery({ images, projectName }: { images: ProjectImage[]; proje
             key={current.src}
             src={current.src}
             alt={`${projectName} — ${current.label}`}
-            className="pcard__gallery-img"
+            className={`pcard__gallery-img${contain ? ' pcard__gallery-img--contain' : ''}`}
             initial={{ opacity: 0, scale: 1.02 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -301,7 +369,11 @@ export default function Projects() {
               {/* Right: visual panel */}
               <div className={`pcard__visual${project.images ? ' pcard__visual--gallery' : ''}`}>
                 {project.images ? (
-                  <ProjectGallery images={project.images} projectName={project.name} />
+                  <ProjectGallery
+                    images={project.images}
+                    projectName={project.name}
+                    contain={project.containGallery}
+                  />
                 ) : (
                   <div className="pcard__visual-inner">
                     <span className="pcard__visual-name">{project.name}</span>

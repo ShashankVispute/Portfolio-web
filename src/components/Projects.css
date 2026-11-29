@@ -356,6 +356,12 @@
   display: block;
 }
 
+.pcard__gallery-img--contain {
+  object-fit: contain;
+  object-position: center;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.06), rgba(8, 10, 24, 0.9));
+}
+
 .pcard__gallery-nav {
   position: absolute;
   top: 50%;

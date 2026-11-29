@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import './Navbar.css';
 
@@ -15,6 +15,13 @@ export default function Navbar() {
   const [scrolled,    setScrolled]    = useState(false);
   const [mobileOpen,  setMobileOpen]  = useState(false);
   const [active,      setActive]      = useState('#hero');
+
+  const { scrollYProgress } = useScroll();
+  const lineScaleX = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -47,7 +54,7 @@ export default function Navbar() {
         <div className="navbar__inner container">
           {/* Logo */}
           <a href="#hero" className="navbar__logo" aria-label="Home">
-            <span className="navbar__logo-box">SV</span>
+            <span className="navbar__logo-box">SRV</span>
             <span className="navbar__logo-name">Shashank Vispute</span>
           </a>
 
@@ -62,16 +69,14 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                 >
                   {link.label}
-                  {active === link.href && (
-                    <motion.span
-                      className="navbar__link-line"
-                      layoutId="nav-line"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
                 </a>
               </li>
             ))}
+            <motion.span
+              className="navbar__progress-line"
+              style={{ scaleX: lineScaleX }}
+              aria-hidden="true"
+            />
           </ul>
 
           {/* Right actions */}
