@@ -34,7 +34,7 @@ export function useAntiGravity(options: UseAntiGravityOptions = {}) {
   const init = useCallback(() => {
     if (initializedRef.current) return;
     if (!containerRef.current) return;
-    if (prefersReducedMotion() || !enabled) return;
+    if (prefersReducedMotion() || isMobile() || !enabled) return;
 
     const container = containerRef.current;
     const mobile = isMobile();

@@ -17,6 +17,10 @@
   cursor: default;
 }
 
+.skills__category--featured {
+  grid-column: 1 / -1;
+}
+
 .skills__cat-header {
   display: flex;
   align-items: center;
@@ -34,7 +38,6 @@
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--cat-color, var(--accent-indigo));
-  flex-shrink: 0;
 }
 
 .skills__cat-line {

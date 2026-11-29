@@ -1,160 +1,316 @@
-import { motion, type Variants } from 'framer-motion';
-import { ExternalLink, GitFork, Layers } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useTransform,
+  type Variants,
+} from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import krishiHero from '../assets/projects/krishi-setu/krishi-hero.jpg';
+import krishiMap from '../assets/projects/krishi-setu/krishi-map.jpg';
+import krishiServices from '../assets/projects/krishi-setu/krishi-services.jpg';
+import krishiPrograms from '../assets/projects/krishi-setu/krishi-programs.jpg';
+import veriblueHome from '../assets/projects/veri-blue/veriblue-home.jpg';
+import veribluePortals from '../assets/projects/veri-blue/veriblue-portals.png';
+import veriblueCorporate from '../assets/projects/veri-blue/veriblue-corporate.png';
+import veriblueNgo from '../assets/projects/veri-blue/veriblue-ngo.png';
+import veribluePanchayat from '../assets/projects/veri-blue/veriblue-panchayat.jpg';
 import './Projects.css';
 
-const PROJECTS = [
+interface ProjectImage {
+  src: string;
+  label: string;
+}
+
+interface Project {
+  id: string;
+  index: string;
+  name: string;
+  tagline: string;
+  description: string;
+  bgColor: string;
+  textColor: string;
+  mutedColor: string;
+  accentColor: string;
+  isLight?: boolean;
+  tech: string[];
+  stats: { value: string; label: string }[];
+  github: string;
+  demo: string;
+  images?: ProjectImage[];
+}
+
+const PROJECTS: Project[] = [
   {
-    id: 'krishi-setu',
-    index: '01',
-    name: 'Krishi-Setu',
-    tagline: 'AI-Powered Agricultural Marketplace',
+    id:          'krishi-setu',
+    index:       '01 / 02 · AI',
+    name:        'Krishi-Setu',
+    tagline:     'AI-Powered Agricultural Marketplace',
     description:
       'A full-stack digital marketplace enabling direct farmer-to-buyer oilseed transactions, eliminating intermediaries and improving price transparency across the agricultural supply chain.',
-    gradient: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #22d3ee 100%)',
-    accentColor: '#6366f1',
+    bgColor:     '#b01c3d',
+    textColor:   '#ffffff',
+    mutedColor:  'rgba(255, 255, 255, 0.78)',
+    accentColor: '#ffffff',
     tech: ['Next.js', 'React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
-    highlights: [
-      'AI-driven quality assessment & scientific grading algorithms',
-      'Real-time market trend analysis and predictive pricing insights',
-      'Secure digital payment gateway with automated invoicing',
-      'Scalable RESTful API architecture with high-concurrency support',
+    stats: [
+      { value: '3',   label: 'stakeholder roles' },
+      { value: '12+', label: 'API endpoints' },
+      { value: '5',   label: 'AI models used' },
     ],
     github: 'https://github.com/ShashankVispute',
-    demo: 'https://krishisetu-25.netlify.app/',
-    featured: true,
+    demo:   'https://krishisetu-25.netlify.app/',
+    images: [
+      { src: krishiHero,     label: 'AI Oilseed Trading Platform' },
+      { src: krishiMap,      label: 'India Oilseed Production Map' },
+      { src: krishiServices, label: 'Market Analysis & Quality Grading' },
+      { src: krishiPrograms, label: 'Farmer Support Programs' },
+    ],
   },
   {
-    id: 'veri-blue',
-    index: '02',
-    name: 'Veri-Blue',
-    tagline: 'Blockchain-Powered Blue Carbon MRV Platform',
+    id:          'veri-blue',
+    index:       '02 / 02 · WEB',
+    name:        'Veri-Blue',
+    tagline:     'Blockchain-Powered Blue Carbon MRV Platform',
     description:
       'A Blue Carbon Monitoring, Reporting & Verification (MRV) platform empowering NGOs, Panchayats, and Corporates to manage, verify, and trade carbon credit projects with full auditability.',
-    gradient: 'linear-gradient(135deg, #0ea5e9 0%, #22d3ee 50%, #10b981 100%)',
-    accentColor: '#22d3ee',
+    bgColor:     '#c5df48',
+    textColor:   '#111111',
+    mutedColor:  'rgba(17, 17, 17, 0.78)',
+    accentColor: '#111111',
+    isLight:     true,
     tech: ['MERN Stack', 'Python', 'Blockchain', 'MongoDB', 'IoT'],
-    highlights: [
-      'Blockchain-based tamper-proof carbon credit issuance & verification',
-      'Real-time IoT sensor data pipelines for environmental monitoring',
-      'Transparent stakeholder reporting with end-to-end audit trails',
-      'Financial compliance & regulatory transaction records',
+    stats: [
+      { value: '100%',  label: 'tamper-proof records' },
+      { value: 'IoT',   label: 'real-time sensors' },
+      { value: 'Audit', label: 'full trace trail' },
     ],
     github: 'https://github.com/ShashankVispute',
-    demo: 'https://veri-blue.vercel.app/',
-    featured: true,
+    demo:   'https://veri-blue.vercel.app/',
+    images: [
+      { src: veriblueHome,      label: 'Blue Carbon MRV Platform' },
+      { src: veribluePortals,   label: 'Multi-Role Portals' },
+      { src: veriblueCorporate, label: 'Corporate Carbon Marketplace' },
+      { src: veriblueNgo,       label: 'NGO Analytics Dashboard' },
+      { src: veribluePanchayat, label: 'Panchayat GIS Land Verification' },
+    ],
   },
 ];
 
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
+const cardVariants: Variants = {
+  hidden:  { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } },
 };
 
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
-};
+function ProjectGallery({ images, projectName }: { images: ProjectImage[]; projectName: string }) {
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || images.length <= 1) return;
+    const timer = setInterval(() => {
+      setIdx((prev) => (prev + 1) % images.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [paused, images.length]);
+
+  const current = images[idx];
+
+  const prev = () => setIdx((i) => (i - 1 + images.length) % images.length);
+  const next = () => setIdx((i) => (i + 1) % images.length);
+
+  return (
+    <div
+      className="pcard__gallery"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="pcard__gallery-frame">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={current.src}
+            src={current.src}
+            alt={`${projectName} — ${current.label}`}
+            className="pcard__gallery-img"
+            initial={{ opacity: 0, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            draggable={false}
+          />
+        </AnimatePresence>
+
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              className="pcard__gallery-nav pcard__gallery-nav--prev"
+              onClick={prev}
+              aria-label="Previous screenshot"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              className="pcard__gallery-nav pcard__gallery-nav--next"
+              onClick={next}
+              aria-label="Next screenshot"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </>
+        )}
+      </div>
+
+      <div className="pcard__gallery-footer">
+        <span className="pcard__gallery-caption">{current.label}</span>
+        <div className="pcard__gallery-thumbs">
+          {images.map((img, i) => (
+            <button
+              key={img.label}
+              type="button"
+              onClick={() => setIdx(i)}
+              className={`pcard__gallery-thumb${i === idx ? ' pcard__gallery-thumb--active' : ''}`}
+              aria-label={`View ${img.label}`}
+              title={img.label}
+            >
+              <img src={img.src} alt="" draggable={false} />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Projects() {
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start start', 'end start'],
+  });
+
+  /* Scale DOWN from a 2200px circle (0.016 ≈ 35px dot -> 1.15 full screen) so edges stay razor-sharp */
+  const rawScale = useTransform(scrollYProgress, [0, 0.58], [0.016, 1.15]);
+  const circleScale = useSpring(rawScale, { stiffness: 140, damping: 26, restDelta: 0.0005 });
+  /* Subtle upward drift on the subtitle as the circle expands */
+  const subOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0.85]);
+
   return (
-    <section id="projects" className="projects section">
-      <div className="projects__bg-orb" />
-      <div className="container">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-        >
-          <motion.p className="section-label" variants={cardVariants}>04 — Projects</motion.p>
-          <motion.h2 className="section-title" variants={cardVariants}>
-            Selected <span className="gradient-text">Works</span>
-          </motion.h2>
-          <motion.p className="projects__subtitle" variants={cardVariants}>
-            Production-grade projects at the intersection of AI, Blockchain, and Full-Stack Engineering.
-          </motion.p>
+    <section id="projects" className="projects">
 
-          <div className="projects__list">
-            {PROJECTS.map((project) => (
-              <motion.article
-                key={project.id}
-                className="project-card glass-card"
-                variants={cardVariants}
-                whileHover={{ y: -6 }}
-                transition={{ duration: 0.3 }}
-                style={{ '--proj-color': project.accentColor } as React.CSSProperties}
-              >
-                <div className="project-card__inner">
-                  <div className="project-card__left">
-                    <div className="project-card__index-row">
-                      <span className="project-card__index">{project.index}</span>
-                      {project.featured && (
-                        <span className="project-card__featured-badge">Featured</span>
-                      )}
-                    </div>
-                    <h3 className="project-card__name">{project.name}</h3>
-                    <p className="project-card__tagline">{project.tagline}</p>
-                    <p className="project-card__desc">{project.description}</p>
+      {/* ── Sticky "Featured work." stage with expanding crimson circle ── */}
+      <div ref={stageRef} className="projects__stage">
+        <div className="projects__header">
+          <div className="projects__header-inner">
+            <p className="projects__showcase-label">SHOWCASE</p>
 
-                    <ul className="project-card__highlights">
-                      {project.highlights.map((h) => (
-                        <li key={h} className="project-card__highlight">
-                          <span
-                            className="project-card__highlight-dot"
-                            style={{ background: project.accentColor }}
-                          />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
+            <h2 className="projects__featured-title">
+              <span className="projects__title-line projects__title-line--top">Featured</span>
+              <span className="projects__title-line projects__title-line--work">
+                <span className="projects__work-word">work</span>
+                <span className="projects__dot-anchor" aria-hidden="true">
+                  <motion.span
+                    className="projects__expanding-dot"
+                    style={{ x: '-50%', y: '-50%', scale: circleScale }}
+                  />
+                </span>
+              </span>
+            </h2>
 
-                    <div className="project-card__footer">
-                      <div className="project-card__tech">
-                        {project.tech.map((t) => (
-                          <span key={t} className="project-card__tech-pill">{t}</span>
-                        ))}
-                      </div>
-                      <div className="project-card__links">
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-card__link"
-                          aria-label={`${project.name} GitHub`}
-                        >
-                          <GitFork size={16} />
-                          Code
-                        </a>
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-card__link project-card__link--primary"
-                          aria-label={`${project.name} Demo`}
-                        >
-                          <ExternalLink size={16} />
-                          View Live
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="project-card__visual">
-                    <div
-                      className="project-card__gradient-box"
-                      style={{ background: project.gradient }}
-                    >
-                      <div className="project-card__visual-overlay">
-                        <Layers size={48} strokeWidth={1} color="rgba(255,255,255,0.4)" />
-                        <div className="project-card__visual-name">{project.name}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+            <motion.p className="projects__featured-sub" style={{ opacity: subOpacity }}>
+              {PROJECTS.length} featured projects across AI, full-stack and data.
+            </motion.p>
           </div>
-        </motion.div>
+        </div>
+      </div>
+
+      {/* ── Full-bleed stacked project cards ── */}
+      <div className="projects__list">
+        {PROJECTS.map((project, i) => (
+          <motion.article
+            key={project.id}
+            className={`pcard${project.isLight ? ' pcard--light' : ''}`}
+            style={{
+              '--pcard-bg':     project.bgColor,
+              '--pcard-text':   project.textColor,
+              '--pcard-muted':  project.mutedColor,
+              '--pcard-accent': project.accentColor,
+              zIndex:           10 + i,
+            } as React.CSSProperties}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-80px' }}
+            variants={cardVariants}
+          >
+            <div className="pcard__inner container">
+              {/* Left: text content */}
+              <div className="pcard__left">
+                <p className="pcard__index">{project.index}</p>
+                <h3 className="pcard__name">{project.name}</h3>
+                <p className="pcard__tagline">{project.tagline}</p>
+                <p className="pcard__desc">{project.description}</p>
+
+                {/* Stats */}
+                <div className="pcard__stats">
+                  {project.stats.map(({ value, label }) => (
+                    <div key={label} className="pcard__stat">
+                      <span className="pcard__stat-value">{value}</span>
+                      <span className="pcard__stat-label">{label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tech pills */}
+                <p className="pcard__tech">
+                  {project.tech.join(' · ')}
+                </p>
+
+                {/* Links */}
+                <div className="pcard__links">
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pcard__btn pcard__btn--primary"
+                  >
+                    Case study ↗
+                  </a>
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pcard__btn"
+                  >
+                    GitHub ↗
+                  </a>
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pcard__btn"
+                  >
+                    Live ↗
+                  </a>
+                </div>
+              </div>
+
+              {/* Right: visual panel */}
+              <div className={`pcard__visual${project.images ? ' pcard__visual--gallery' : ''}`}>
+                {project.images ? (
+                  <ProjectGallery images={project.images} projectName={project.name} />
+                ) : (
+                  <div className="pcard__visual-inner">
+                    <span className="pcard__visual-name">{project.name}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.article>
+        ))}
       </div>
     </section>
   );

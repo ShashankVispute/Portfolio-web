@@ -1,109 +1,91 @@
 import { motion, type Variants } from 'framer-motion';
-import { GraduationCap, MapPin, Brain, Zap } from 'lucide-react';
+import profileImg from '../assets/profile.png';
 import './About.css';
 
-const containerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
+const fadeUp: Variants = {
+  hidden:  { opacity: 0, y: 32 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' } },
 };
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+const container: Variants = {
+  hidden:  {},
+  visible: { transition: { staggerChildren: 0.14 } },
 };
 
 export default function About() {
   return (
     <section id="about" className="about section">
-      <div className="about__bg-grid" />
-
       <div className="container">
         <motion.div
-          variants={containerVariants}
+          className="about__grid"
+          variants={container}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-80px' }}
         >
-          <motion.p className="section-label" variants={itemVariants}>01 — About Me</motion.p>
-          <motion.h2 className="section-title" variants={itemVariants}>
-            Turning <span className="gradient-text">AI ideas</span>
-            <br />into real products
-          </motion.h2>
+          {/* ── LEFT: big bold headline ── */}
+          <motion.div className="about__left" variants={fadeUp}>
+            <h2 className="about__headline">
+              Practical software,{' '}
+              <span className="about__headline--em">built end to end.</span>
+            </h2>
+          </motion.div>
 
-          <div className="about__grid">
-            <motion.div className="about__bio" variants={itemVariants}>
-              <p className="about__bio-text">
-                I'm a B.Tech student in <strong>Artificial Intelligence & Data Science</strong> at
-                K.K. Wagh Institute of Engineering, Nashik. I specialize in building
-                production-grade AI applications — from LLM-powered chatbots and RAG pipelines
-                to full-stack web platforms.
-              </p>
-              <p className="about__bio-text">
-                I've won <strong>Smart India Hackathon twice</strong> (both Software & Hardware
-                categories), built AI agricultural marketplaces, and developed blockchain-based
-                carbon credit platforms. My work sits at the intersection of intelligent
-                systems and meaningful real-world impact.
-              </p>
+          {/* ── CENTER: photo card with maroon bg ── */}
+          <motion.div className="about__center" variants={fadeUp}>
+            <div className="about__photo-card">
+              <img
+                src={profileImg}
+                alt="Shashank Vispute"
+                className="about__photo"
+                draggable={false}
+              />
+            </div>
+          </motion.div>
 
-              <div className="about__meta">
-                <div className="about__meta-item">
-                  <MapPin size={15} />
-                  <span>Nashik, Maharashtra, India</span>
+          {/* ── RIGHT: description + availability + CTAs ── */}
+          <motion.div className="about__right" variants={fadeUp}>
+            <p className="about__right-title accent-text">
+              Plus AI that actually learns.
+            </p>
+            <p className="about__desc">
+              Building production-grade AI applications, LLM-powered solutions, and
+              active open-source contributions. Focused on clean, scalable code and
+              training efficient models.
+            </p>
+
+            <p className="about__availability">
+              AVAILABLE FROM DEC 2026 (REMOTE) · JAN 2027 (ON-SITE)
+            </p>
+
+            <div className="about__cta-row">
+              <a href="#projects" className="link-arrow">
+                View my work ↓
+              </a>
+              <a
+                href="https://drive.google.com/file/d/1GUgGFqJ_INqqkEuUXCz4zTGD_SSoWOS7/view?usp=sharing"
+                className="link-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Preview resume ↗
+              </a>
+            </div>
+
+            {/* Stats */}
+            <div className="about__stats">
+              {[
+                { value: '2×',    label: 'SIH National Winner' },
+                { value: '15+',   label: 'Projects Delivered' },
+                { value: '10+',   label: 'Technologies' },
+                { value: 'Top 10',label: 'National Rank' },
+              ].map(({ value, label }) => (
+                <div key={label} className="about__stat">
+                  <span className="about__stat-value">{value}</span>
+                  <span className="about__stat-label">{label}</span>
                 </div>
-                <div className="about__meta-item">
-                  <Brain size={15} />
-                  <span>Aspiring AI / Data Engineer</span>
-                </div>
-                <div className="about__meta-item">
-                  <Zap size={15} />
-                  <span>Open to remote / on-site roles</span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div className="about__right" variants={itemVariants}>
-              <div className="about__education-card glass-card">
-                <div className="about__edu-header">
-                  <GraduationCap size={20} className="about__edu-icon" />
-                  <span className="about__edu-title">Education</span>
-                </div>
-
-                <div className="about__edu-item">
-                  <div className="about__edu-degree">B.Tech — AI & Data Science</div>
-                  <div className="about__edu-school">K.K. Wagh Institute of Engineering Education & Research</div>
-                  <div className="about__edu-meta">
-                    <span className="about__edu-badge">Expected May 2027</span>
-                    <span className="about__edu-loc">Nashik, India</span>
-                  </div>
-                </div>
-
-                <div className="about__edu-divider" />
-
-                <div className="about__edu-item">
-                  <div className="about__edu-degree">Higher Secondary (HSC) — Science</div>
-                  <div className="about__edu-school">Matoshri Junior College</div>
-                  <div className="about__edu-meta">
-                    <span className="about__edu-badge">2023</span>
-                    <span className="about__edu-loc">Nashik, India</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* ── 4-Column Stat Metric Grid matching Deepanshu's site ── */}
-          <motion.div className="about__stats-grid" variants={itemVariants}>
-            {[
-              { label: 'NATIONAL HACKATHON VICTORIES', value: '2×' },
-              { label: 'PROJECTS DELIVERED',          value: '15+' },
-              { label: 'SPECIALIZED TECH STACK',      value: '10+' },
-              { label: 'COLLABORATIVE PROJECTS',      value: '5+' },
-            ].map((stat) => (
-              <div key={stat.label} className="about__stat-box glass-card">
-                <span className="about__stat-box-label">{stat.label}</span>
-                <span className="about__stat-box-value">{stat.value}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </motion.div>
         </motion.div>
       </div>

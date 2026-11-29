@@ -1,0 +1,36 @@
+/* ══════════════════════════════════════════════
+   RIGHT-SIDE DOT NAVIGATION
+══════════════════════════════════════════════ */
+.side-dots {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.side-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.side-dot:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.side-dot--active {
+  background: #fff;
+  transform: scale(1.35);
+}
+
+@media (max-width: 768px) {
+  .side-dots { display: none; }
+}

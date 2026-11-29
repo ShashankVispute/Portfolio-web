@@ -2,9 +2,15 @@ import { useEffect, useRef } from 'react';
 
 interface DotWaveCanvasProps {
   className?: string;
+  contained?: boolean;
+  opacity?: number;
 }
 
-export default function DotWaveCanvas({ className }: DotWaveCanvasProps) {
+export default function DotWaveCanvas({
+  className,
+  contained = false,
+  opacity = 1,
+}: DotWaveCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -30,13 +36,24 @@ export default function DotWaveCanvas({ className }: DotWaveCanvasProps) {
     const mouse = { x: -9999, y: -9999, targetX: -9999, targetY: -9999 };
 
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      if (contained && canvas.parentElement) {
+        width = canvas.width = canvas.parentElement.clientWidth;
+        height = canvas.height = canvas.parentElement.clientHeight;
+      } else {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      mouse.targetX = e.clientX;
-      mouse.targetY = e.clientY;
+      if (contained) {
+        const rect = canvas.getBoundingClientRect();
+        mouse.targetX = e.clientX - rect.left;
+        mouse.targetY = e.clientY - rect.top;
+      } else {
+        mouse.targetX = e.clientX;
+        mouse.targetY = e.clientY;
+      }
     };
 
     const handleMouseLeave = () => {
@@ -116,11 +133,11 @@ export default function DotWaveCanvas({ className }: DotWaveCanvasProps) {
           ctx.arc(screenX, finalScreenY, dotRadius, 0, Math.PI * 2);
 
           if (mouseDistortion > 5) {
-            // Soft cyan-white glow distortion near cursor
-            ctx.fillStyle = `rgba(180, 225, 255, ${opacity * 1.2})`;
+            // Soft crimson glow distortion near cursor
+            ctx.fillStyle = `rgba(220, 60, 80, ${opacity * 1.1})`;
           } else {
             // Subtle off-white dot grid
-            ctx.fillStyle = `rgba(235, 240, 255, ${opacity})`;
+            ctx.fillStyle = `rgba(220, 215, 215, ${opacity})`;
           }
           ctx.fill();
         }
@@ -145,12 +162,13 @@ export default function DotWaveCanvas({ className }: DotWaveCanvasProps) {
       ref={canvasRef}
       className={className}
       style={{
-        position: 'fixed',
+        position: contained ? 'absolute' : 'fixed',
         inset: 0,
-        width: '100vw',
-        height: '100vh',
+        width: contained ? '100%' : '100vw',
+        height: contained ? '100%' : '100vh',
         pointerEvents: 'none',
         zIndex: 0,
+        opacity,
       }}
     />
   );

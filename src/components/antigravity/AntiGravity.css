@@ -20,7 +20,7 @@
 
 [data-physics="float"]:hover {
   filter: brightness(1.15);
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 20px rgba(200, 16, 46, 0.25);
 }
 
 [data-physics="float"]:active {

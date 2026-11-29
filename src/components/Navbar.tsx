@@ -4,19 +4,17 @@ import { Menu, X } from 'lucide-react';
 import './Navbar.css';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#hero' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Skills',       href: '#skills' },
+  { label: 'Experience',   href: '#experience' },
+  { label: 'Projects',     href: '#projects' },
   { label: 'Achievements', href: '#achievements' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Resume',       href: 'https://drive.google.com/file/d/1GUgGFqJ_INqqkEuUXCz4zTGD_SSoWOS7/view?usp=sharing' },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [active, setActive] = useState('#hero');
+  const [scrolled,    setScrolled]    = useState(false);
+  const [mobileOpen,  setMobileOpen]  = useState(false);
+  const [active,      setActive]      = useState('#hero');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -26,11 +24,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
-        });
-      },
+      (entries) => { entries.forEach((e) => { if (e.isIntersecting) setActive(`#${e.target.id}`); }); },
       { threshold: 0.4 }
     );
     document.querySelectorAll('section[id]').forEach((s) => observer.observe(s));
@@ -38,8 +32,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) document.body.style.overflow = 'hidden';
-    else document.body.style.overflow = '';
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
@@ -52,22 +45,27 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
       >
         <div className="navbar__inner container">
-          <a href="#hero" className="navbar__logo">
-            Shashank
+          {/* Logo */}
+          <a href="#hero" className="navbar__logo" aria-label="Home">
+            <span className="navbar__logo-box">SV</span>
+            <span className="navbar__logo-name">Shashank Vispute</span>
           </a>
 
+          {/* Nav links */}
           <ul className="navbar__links">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   className={`navbar__link${active === link.href ? ' navbar__link--active' : ''}`}
+                  target={link.href.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener noreferrer"
                 >
                   {link.label}
                   {active === link.href && (
                     <motion.span
-                      className="navbar__link-dot"
-                      layoutId="nav-dot"
+                      className="navbar__link-line"
+                      layoutId="nav-line"
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -76,6 +74,14 @@ export default function Navbar() {
             ))}
           </ul>
 
+          {/* Right actions */}
+          <div className="navbar__actions">
+            <a href="#contact" className="btn-primary navbar__cta">
+              Get in touch
+            </a>
+          </div>
+
+          {/* Hamburger */}
           <button
             className="navbar__hamburger"
             onClick={() => setMobileOpen((v) => !v)}
@@ -86,6 +92,7 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
+      {/* Mobile drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -114,12 +121,12 @@ export default function Navbar() {
               ))}
             </ul>
             <a
-              href="mailto:shashankvispute100@gmail.com"
+              href="#contact"
               className="btn-primary"
-              style={{ marginTop: 32, alignSelf: 'flex-start' }}
+              style={{ marginTop: 40, alignSelf: 'flex-start' }}
               onClick={() => setMobileOpen(false)}
             >
-              Hire Me
+              Get in touch
             </a>
           </motion.div>
         )}

@@ -97,6 +97,132 @@
   padding-left: 2px;
 }
 
+/* ── SIH Photo Gallery ────────────────────── */
+.achievement-card__gallery {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.achievement-card__gallery--single {
+  grid-template-columns: 1fr;
+  max-width: 480px;
+}
+
+.achievement-card__gallery--two {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 720px;
+}
+
+.achievement-card__photo-btn {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d0d14;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.achievement-card__photo-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--ach-color, #f59e0b);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.achievement-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.achievement-card__photo-btn:hover .achievement-card__photo {
+  transform: scale(1.04);
+}
+
+.achievement-card__photo-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 10px 8px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.3;
+}
+
+/* ── Lightbox Modal ──────────────────────── */
+.ach-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 5, 10, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ach-lightbox__inner {
+  position: relative;
+  max-width: 920px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ach-lightbox__img {
+  max-height: 80vh;
+  width: auto;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.ach-lightbox__caption {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.ach-lightbox__close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #181820;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ach-lightbox__close:hover {
+  background: var(--accent-primary, #c8102e);
+  transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+  .achievement-card__gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .achievement-card {
     padding: 20px;

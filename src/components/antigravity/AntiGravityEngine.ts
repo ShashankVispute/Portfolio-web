@@ -72,11 +72,16 @@ export class AntiGravityEngine {
       this.container.removeEventListener('mousewheel', m.mousewheel);
       this.container.removeEventListener('DOMMouseScroll', m.mousewheel);
       this.container.removeEventListener('wheel', m.mousewheel);
+      window.removeEventListener('mousewheel', m.mousewheel);
+      window.removeEventListener('wheel', m.mousewheel);
     }
     if (m.touchmove) {
       this.container.removeEventListener('touchmove', m.touchmove);
       this.container.removeEventListener('touchstart', m.touchstart);
       this.container.removeEventListener('touchend', m.touchend);
+      window.removeEventListener('touchmove', m.touchmove);
+      window.removeEventListener('touchstart', m.touchstart);
+      window.removeEventListener('touchend', m.touchend);
     }
 
     this.mouseConstraint = MouseConstraint.create(this.engine, {

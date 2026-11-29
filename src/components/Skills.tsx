@@ -38,11 +38,24 @@ const SKILL_CATEGORIES = [
     skills: ['Git', 'GitHub', 'CI/CD Pipelines', 'Linux', 'Windows', 'Blockchain', 'IoT', 'Vibe Coding'],
   },
   {
-    id: 'soft',
-    label: 'Soft Skills',
+    id: 'ai-automation',
+    label: 'AI Integration & Automation',
     color: '#ec4899',
-    glyph: '🤝',
-    skills: ['Leadership', 'Team Collaboration', 'Problem-Solving', 'Critical Thinking', 'Time Management'],
+    glyph: '⚡',
+    skills: [
+      'AI Agents',
+      'n8n',
+      'AI Workflow Automation',
+      'API Integration',
+      'Webhooks',
+      'RAG Integration',
+      'LLM Integration',
+      'LangChain',
+      'LangGraph',
+      'Ollama',
+      'MCP',
+      'AI Evaluation',
+    ],
   },
 ];
 

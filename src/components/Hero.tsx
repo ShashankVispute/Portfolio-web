@@ -1,161 +1,219 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDown, FileText, ExternalLink, Mail, GitFork, Link2, Globe } from 'lucide-react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import DotWaveCanvas from './DotWaveCanvas';
+import profileImg from '../assets/profile.png';
 import './Hero.css';
 
-const ROLES = [
-  'AI / GenAI',
-  'LLM Applications',
-  'Full Stack',
-  'RAG & Python',
-  'MERN Stack',
-];
-
 export default function Hero() {
-  const [roleIdx, setRoleIdx] = useState(0);
-  const [displayed, setDisplayed] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [dims, setDims] = useState({ w: 1280, h: 660, isMobile: false });
 
   useEffect(() => {
-    const current = ROLES[roleIdx];
-    if (!isDeleting && displayed === current) {
-      timeoutRef.current = setTimeout(() => setIsDeleting(true), 2400);
-      return;
-    }
-    if (isDeleting && displayed === '') {
-      setIsDeleting(false);
-      setRoleIdx((i) => (i + 1) % ROLES.length);
-      return;
-    }
-    const speed = isDeleting ? 38 : 72;
-    timeoutRef.current = setTimeout(() => {
-      setDisplayed((prev) =>
-        isDeleting ? prev.slice(0, -1) : current.slice(0, prev.length + 1)
-      );
-    }, speed);
-    return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
-  }, [displayed, isDeleting, roleIdx]);
+    const update = () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      setDims({
+        w: Math.min(vw * 0.94, 1360),
+        h: Math.min(vh * 0.82, 700),
+        isMobile: vw <= 900,
+      });
+    };
+    update();
+    window.addEventListener('resize', update, { passive: true });
+    return () => window.removeEventListener('resize', update);
+  }, []);
 
-  const SOCIALS = [
-    { icon: Link2, label: 'LinkedIn', href: 'https://linkedin.com/in/shashank-vispute-6527b5289' },
-    { icon: GitFork, label: 'GitHub', href: 'https://github.com/ShashankVispute' },
-    { icon: Mail, label: 'Email', href: 'mailto:shashankvispute100@gmail.com' },
-    { icon: Globe, label: 'LinkTree', href: 'https://bio.link/shashankvispute?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeswrf_R_1j2Km8XdKAMmR6CqkC89UXK1BC53a3e0N5esTihks6SFw1PmwDrg_aem_weHmHE-BK7klw0B1GFpXdw' },
-    { icon: FileText, label: 'View Resume', href: 'https://drive.google.com/file/d/1GUgGFqJ_INqqkEuUXCz4zTGD_SSoWOS7/view?usp=sharing' },
-  ];
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 26,
+    restDelta: 0.0005,
+  });
+
+  /* Morphing maroon card dimensions */
+  const cardWidth  = useTransform(smooth, [0.06, 0.62], [dims.w, 320]);
+  const cardHeight = useTransform(smooth, [0.06, 0.62], [dims.h, 470]);
+  const cardRadius = useTransform(smooth, [0.06, 0.62], [18, 22]);
+
+  /* Name passes behind the photo in opposite horizontal directions */
+  const line1X       = useTransform(smooth, [0.04, 0.6], [0, -320]);
+  const line2X       = useTransform(smooth, [0.04, 0.6], [0, 320]);
+  const nameOpacity  = useTransform(smooth, [0.04, 0.42, 0.6], [1, 0.5, 0]);
+
+  /* Hero bottom-left subtitle fades out early */
+  const subOpacity   = useTransform(smooth, [0, 0.22], [1, 0]);
+
+  /* About left & right columns reveal as card settles in center */
+  const leftOpacity  = useTransform(smooth, [0.54, 0.82], [0, 1]);
+  const leftX        = useTransform(smooth, [0.54, 0.82], [-36, 0]);
+  const rightOpacity = useTransform(smooth, [0.58, 0.86], [0, 1]);
+  const rightX       = useTransform(smooth, [0.58, 0.86], [36, 0]);
+
+  if (dims.isMobile) {
+    return (
+      <>
+        <section id="hero" className="hero-mobile">
+          <div className="hero__card hero__card--mobile">
+            <div className="hero__ag-bg" aria-hidden="true">
+              <DotWaveCanvas contained opacity={0.45} />
+            </div>
+            <div className="hero__name-layer" aria-hidden="true">
+              <span className="hero__name-word">SHASHANK</span>
+              <span className="hero__name-word hero__name-word--2">VISPUTE</span>
+            </div>
+            <div className="hero__photo-wrap">
+              <img src={profileImg} alt="Shashank Vispute" className="hero__photo" draggable={false} />
+            </div>
+            <div className="hero__bottom-left">
+              <p className="hero__subtitle">AI ENGINEER · NASHIK, MAHARASHTRA, INDIA</p>
+              <a href="#about" className="hero__scroll-cue">SCROLL ↓</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="about-mobile section">
+          <div className="container about-mobile__inner">
+            <h2 className="hero-about__headline">
+              Practical software, <span className="hero-about__headline--em">built end to end.</span>
+            </h2>
+            <p className="hero-about__right-title">Plus AI that actually learns.</p>
+            <p className="hero-about__desc">
+              Building production-grade AI applications, LLM-powered solutions, and active
+              open-source contributions. Focused on clean, scalable code and training efficient models.
+            </p>
+            <p className="hero-about__availability">
+              AVAILABLE FROM DEC 2026 (REMOTE) · JAN 2027 (ON-SITE)
+            </p>
+            <div className="hero-about__cta-row">
+              <a href="#projects" className="link-arrow">View my work ↓</a>
+              <a
+                href="https://drive.google.com/file/d/1GUgGFqJ_INqqkEuUXCz4zTGD_SSoWOS7/view?usp=sharing"
+                className="link-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Preview resume ↗
+              </a>
+            </div>
+          </div>
+        </section>
+      </>
+    );
+  }
 
   return (
-    <section id="hero" className="hero">
-      {/* subtle radial ambient glow */}
-      <div className="hero__glow" />
+    <div ref={stageRef} className="hero-stage">
+      {/* Scroll spy & anchor sections */}
+      <section id="hero" className="hero-anchor hero-anchor--top" aria-label="Hero" />
+      <section id="about" className="hero-anchor hero-anchor--about" aria-label="About" />
 
-      <div className="container hero__content">
-        {/* ── Massive name block matching Deepanshu's website typography ── */}
-        <motion.div
-          className="hero__name-block"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <span className="hero__name-first">SHASHANK</span>
-          <span className="hero__name-last">VISPUTE</span>
-        </motion.div>
+      <div className="hero-sticky">
+        <div className="hero-sticky__frame container">
+          {/* ── LEFT COLUMN (About headline) ── */}
+          <motion.div
+            className="hero-about__left"
+            style={{ opacity: leftOpacity, x: leftX }}
+          >
+            <h2 className="hero-about__headline">
+              Practical software,{' '}
+              <span className="hero-about__headline--em">built end to end.</span>
+            </h2>
+          </motion.div>
 
-        {/* ── Subtitle / Description ── */}
-        <motion.p
-          className="hero__desc"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-        >
-          AI Engineer &amp; Full Stack Developer. Building scalable digital ecosystems
-          through high-performance AI integration, LLM applications, RAG pipelines,
-          and intelligent full-stack solutions.
-        </motion.p>
-
-        {/* ── Typing role indicator ── */}
-        <motion.div
-          className="hero__role-row"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.45 }}
-        >
-          <span className="hero__role-static">Specializing in&nbsp;</span>
-          <span className="hero__role-typed">
-            {displayed}
-            <span className="hero__cursor" />
-          </span>
-        </motion.div>
-
-        {/* ── CTA buttons ── */}
-        <motion.div
-          className="hero__actions"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-        >
-          <a href="#projects" className="btn-primary">
-            View Projects <ExternalLink size={14} />
-          </a>
-          <a href="#contact" className="btn-outline">
-            Get in Touch
-          </a>
-        </motion.div>
-
-        {/* ── Social / link pills row matching Deepanshu's screenshot ── */}
-        <motion.div
-          className="hero__socials"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.65 }}
-        >
-          {SOCIALS.map(({ icon: Icon, label, href }) => (
-            <a
-              key={label}
-              href={href}
-              className="hero__social-link"
-              target={href.startsWith('http') ? '_blank' : undefined}
-              rel="noopener noreferrer"
-              aria-label={label}
+          {/* ── CENTER MORPHING MAROON CARD ── */}
+          <motion.div
+            className="hero__card"
+            style={{
+              width: cardWidth,
+              height: cardHeight,
+              borderRadius: cardRadius,
+            }}
+          >
+            {/* Subtle 3D DotWave animation in background */}
+            <motion.div
+              className="hero__ag-bg"
+              style={{ opacity: nameOpacity }}
+              aria-hidden="true"
             >
-              <Icon size={15} />
-              <span>{label}</span>
-            </a>
-          ))}
-        </motion.div>
+              <DotWaveCanvas contained opacity={0.45} />
+            </motion.div>
 
-        {/* ── Stats ── */}
-        <motion.div
-          className="hero__stats"
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.75 }}
-        >
-          {[
-            { value: '2×', label: 'SIH National Winner' },
-            { value: '3+', label: 'Years of Coding' },
-            { value: '10+', label: 'Technologies' },
-            { value: 'Top 10', label: 'National Rank — IDS 5.0' },
-          ].map(({ value, label }) => (
-            <div key={label} className="hero__stat">
-              <span className="hero__stat-value gradient-text">{value}</span>
-              <span className="hero__stat-label">{label}</span>
+            {/* Giant name text passing behind the photo */}
+            <motion.div
+              className="hero__name-layer"
+              style={{ opacity: nameOpacity }}
+              aria-hidden="true"
+            >
+              <motion.span className="hero__name-word" style={{ x: line1X }}>
+                SHASHANK
+              </motion.span>
+              <motion.span
+                className="hero__name-word hero__name-word--2"
+                style={{ x: line2X }}
+              >
+                VISPUTE
+              </motion.span>
+            </motion.div>
+
+            {/* Cutout photo on top */}
+            <div className="hero__photo-wrap">
+              <img
+                src={profileImg}
+                alt="Shashank Vispute"
+                className="hero__photo"
+                draggable={false}
+              />
             </div>
-          ))}
-        </motion.div>
-      </div>
 
-      {/* ── Scroll cue ── */}
-      <motion.a
-        href="#about"
-        className="hero__scroll-cue"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-        aria-label="Scroll to About"
-      >
-        <ArrowDown size={20} />
-      </motion.a>
-    </section>
+            {/* Bottom-left info */}
+            <motion.div className="hero__bottom-left" style={{ opacity: subOpacity }}>
+              <p className="hero__subtitle">
+                AI ENGINEER · NASHIK, MAHARASHTRA, INDIA
+              </p>
+              <a href="#about" className="hero__scroll-cue">
+                SCROLL ↓
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* ── RIGHT COLUMN (About details) ── */}
+          <motion.div
+            className="hero-about__right"
+            style={{ opacity: rightOpacity, x: rightX }}
+          >
+            <p className="hero-about__right-title">
+              Plus AI that actually learns.
+            </p>
+            <p className="hero-about__desc">
+              Building production-grade AI applications, LLM-powered solutions, and
+              active open-source contributions. Focused on clean, scalable code and
+              training efficient models.
+            </p>
+
+            <p className="hero-about__availability">
+              AVAILABLE FROM DEC 2026 (REMOTE) · JAN 2027 (ON-SITE)
+            </p>
+
+            <div className="hero-about__cta-row">
+              <a href="#projects" className="link-arrow">
+                View my work ↓
+              </a>
+              <a
+                href="https://drive.google.com/file/d/1GUgGFqJ_INqqkEuUXCz4zTGD_SSoWOS7/view?usp=sharing"
+                className="link-arrow"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Preview resume ↗
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
   );
 }

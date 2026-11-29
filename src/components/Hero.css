@@ -1,223 +1,286 @@
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
+/* ══════════════════════════════════════════════
+   HERO -> ABOUT MORPHING SCROLL STAGE
+══════════════════════════════════════════════ */
+.hero-stage {
   position: relative;
-  overflow: hidden;
+  height: 230vh;
   background: transparent;
 }
 
-/* subtle center-left radial ambient glow */
-.hero__glow {
+.hero-anchor {
   position: absolute;
-  width: 900px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 30% 50%,
-    rgba(99, 102, 241, 0.06) 0%,
-    transparent 70%
-  );
-  top: 50%;
   left: 0;
-  transform: translateY(-50%);
+  right: 0;
   pointer-events: none;
-  z-index: 1;
 }
 
-.hero__content {
-  position: relative;
-  z-index: 2;
-  padding-top: 130px;
-  padding-bottom: 90px;
+.hero-anchor--top {
+  top: 0;
+  height: 45%;
+}
+
+.hero-anchor--about {
+  top: 52%;
+  height: 48%;
+}
+
+/* ── Sticky viewport ──────────────────────── */
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 56px;
 }
 
-/* ── Massive name block matching Deepanshu's website ── */
-.hero__name-block {
+.hero-sticky__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Center morphing maroon card ──────────── */
+.hero__card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 75% 85% at 55% 65%, #5b0f22 0%, #24040c 55%, #110307 100%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+/* ── Subtle AntiGravity background layer ──── */
+.hero__ag-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ── Giant name text (behind photo) ───────── */
+.hero__name-layer {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  line-height: 0.92;
-  margin-bottom: 28px;
+  justify-content: center;
+  align-items: center;
+  padding: 0 32px;
+  z-index: 1;
+  pointer-events: none;
   user-select: none;
 }
 
-/* First name: Thin / Light crisp white (e.g. DEEPANSHU / SHASHANK) */
-.hero__name-first {
+.hero__name-word {
+  display: block;
   font-family: var(--font-heading);
-  font-size: clamp(3.8rem, 9.5vw, 8.5rem);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  color: #ffffff;
+  font-weight: 900;
+  font-size: clamp(4.8rem, 13vw, 13.2rem);
+  line-height: 0.88;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: -0.03em;
   text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
 }
 
-/* Last name: Heavy / Extra Bold solid white (e.g. SHARMA / VISPUTE) */
-.hero__name-last {
-  font-family: var(--font-heading);
-  font-size: clamp(4.2rem, 10.5vw, 9.5rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  text-transform: uppercase;
+.hero__name-word--2 {
+  margin-left: 5vw;
 }
 
-/* ── Subtitle / Description ── */
-.hero__desc {
-  max-width: 580px;
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.75;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
-}
-
-/* ── Typing role ──────────────────────────────── */
-.hero__role-row {
-  font-family: var(--font-heading);
-  font-size: clamp(0.95rem, 2vw, 1.25rem);
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-bottom: 28px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  min-height: 2em;
-}
-
-.hero__role-static {
-  color: var(--text-muted);
-}
-
-.hero__role-typed {
-  color: var(--accent-cyan);
-  display: inline-flex;
-  align-items: center;
-}
-
-.hero__cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.1em;
-  background: var(--accent-indigo);
-  margin-left: 2px;
-  vertical-align: middle;
-  border-radius: 1px;
-  animation: blink 0.85s step-end infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
-/* ── Action buttons ───────────────────────────── */
-.hero__actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 32px;
-}
-
-/* ── Social link pills row (Deepanshu style) ── */
-.hero__socials {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 48px;
-}
-
-.hero__social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 15px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: #e2e8f0;
-  transition:
-    color       var(--transition-fast),
-    border-color var(--transition-fast),
-    background  var(--transition-fast),
-    transform   var(--transition-fast);
-}
-
-.hero__social-link:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.08);
-  transform: translateY(-2px);
-}
-
-/* ── Stats row ────────────────────────────────── */
-.hero__stats {
-  display: flex;
-  gap: 40px;
-  flex-wrap: wrap;
-}
-
-.hero__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.hero__stat-value {
-  font-family: var(--font-heading);
-  font-size: 1.7rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.hero__stat-label {
-  font-size: 0.73rem;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-  font-weight: 500;
-}
-
-/* ── Scroll cue ───────────────────────────────── */
-.hero__scroll-cue {
+/* ── Photo (above text, centered) ─────────── */
+.hero__photo-wrap {
   position: absolute;
-  bottom: 30px;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--text-muted);
   z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 92%;
+  pointer-events: none;
+}
+
+.hero__photo {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  user-select: none;
+}
+
+/* ── Bottom-left subtitle + scroll ────────── */
+.hero__bottom-left {
+  position: absolute;
+  bottom: 28px;
+  left: 36px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero__subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.52);
+  text-transform: uppercase;
+}
+
+.hero__scroll-cue {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   transition: color var(--transition-fast);
+  animation: scroll-bounce 2s ease-in-out infinite;
 }
 
 .hero__scroll-cue:hover {
-  color: var(--accent-indigo);
+  color: rgba(255, 255, 255, 0.85);
 }
 
-/* ── Responsive ───────────────────────────────── */
-@media (max-width: 768px) {
-  .hero__content {
-    padding-top: 100px;
+@keyframes scroll-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
   }
-  .hero__stats {
-    gap: 20px;
-  }
-  .hero__stat-value {
-    font-size: 1.3rem;
-  }
-  .hero__desc {
-    font-size: 0.95rem;
+
+  50% {
+    transform: translateY(4px);
   }
 }
 
-@media (max-width: 420px) {
-  .hero__name-first {
-    font-size: clamp(2.8rem, 12vw, 4rem);
-  }
-  .hero__name-last {
-    font-size: clamp(3rem, 13vw, 4.5rem);
-  }
+/* ══════════════════════════════════════════════
+   REVEALED ABOUT COLUMNS (Left & Right of Card)
+══════════════════════════════════════════════ */
+.hero-about__left {
+  position: absolute;
+  left: 32px;
+  width: min(360px, calc(50% - 205px));
+  z-index: 1;
+}
+
+.hero-about__headline {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.hero-about__headline--em {
+  color: var(--text-secondary);
+}
+
+.hero-about__right {
+  position: absolute;
+  right: 32px;
+  width: min(380px, calc(50% - 205px));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 1;
+}
+
+.hero-about__right-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--accent-pink);
+}
+
+.hero-about__desc {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.hero-about__availability {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-pink);
+  text-transform: uppercase;
+}
+
+.hero-about__cta-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE / TABLET FALLBACK (<= 900px)
+══════════════════════════════════════════════ */
+.hero-mobile {
+  padding: 86px 16px 24px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__card--mobile {
+  width: 100%;
+  height: 78vh;
+  min-height: 500px;
+  border-radius: 18px;
+}
+
+.hero__card--mobile .hero__name-word {
+  font-size: clamp(3rem, 15vw, 5.2rem);
+}
+
+.hero__card--mobile .hero__bottom-left {
+  left: 20px;
+  bottom: 20px;
+}
+
+.about-mobile {
+  padding: 56px 0 72px;
+}
+
+.about-mobile__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.about-mobile__inner .hero-about__desc {
+  max-width: 460px;
+}
+
+.about-mobile__inner .hero-about__cta-row {
+  justify-content: center;
 }
