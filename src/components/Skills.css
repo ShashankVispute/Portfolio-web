@@ -15,6 +15,13 @@
 .skills__category {
   padding: 28px;
   cursor: default;
+  background: #101014;
+  position: relative;
+  z-index: 2;
+}
+
+.skills__category:hover {
+  background: #15151b;
 }
 
 .skills__category--featured {
