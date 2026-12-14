@@ -17,8 +17,8 @@ const EXPERIENCES = [
     type: 'EdTech Startup',
     period: 'Feb 2026 — Apr 2026',
     location: 'On-site, Nashik',
-    color: '#c8102e',
-    accent: '#e91e8c',
+    color: '#e50914',
+    accent: '#ff2a36',
     current: true,
     bullets: [
       'Built an AI-powered chatbot assistant by integrating an open-source LLM (Llama) with a Python FastAPI backend, enabling natural-language query handling for end users.',
@@ -36,8 +36,8 @@ const EXPERIENCES = [
     type: 'Multinational Corporation',
     period: 'Jan 2024',
     location: 'On-site, Nashik',
-    color: '#e91e8c',
-    accent: '#ff4d8d',
+    color: '#b20710',
+    accent: '#e50914',
     current: false,
     bullets: [
       'Executed end-to-end inventory audits reconciling physical stock against ERP system records, achieving near-zero discrepancy in reporting cycles.',

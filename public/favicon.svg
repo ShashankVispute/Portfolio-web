@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <radialGradient id="srvBg" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#d6456b" />
-      <stop offset="60%" stop-color="#800f2f" />
-      <stop offset="100%" stop-color="#4a0619" />
+      <stop offset="0%" stop-color="#ff3b46" />
+      <stop offset="60%" stop-color="#e50914" />
+      <stop offset="100%" stop-color="#831010" />
     </radialGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#srvBg)" />

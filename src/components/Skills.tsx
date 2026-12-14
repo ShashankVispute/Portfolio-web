@@ -40,7 +40,7 @@ const SKILL_CATEGORIES = [
   {
     id: 'ai-automation',
     label: 'AI Integration & Automation',
-    color: '#ec4899',
+    color: '#e50914',
     glyph: '⚡',
     skills: [
       'AI Agents',

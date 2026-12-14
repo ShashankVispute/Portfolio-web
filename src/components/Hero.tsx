@@ -87,7 +87,7 @@ export default function Hero() {
     offset: ['start start', 'end end'],
   });
 
-  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.0005 });
+  const smooth = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.35, restDelta: 0.0005 });
 
   useMotionValueEvent(smooth, 'change', (v) => {
     setIsAboutActive(v >= 0.45);

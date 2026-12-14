@@ -96,7 +96,7 @@
   width: 2200px;
   height: 2200px;
   border-radius: 50%;
-  background: #8e1330;
+  background: #b20710;
   transform-origin: center center;
   pointer-events: none;
 }
@@ -116,7 +116,7 @@
   position: relative;
   z-index: 10;
   margin-top: -28vh;
-  background: #14070c;
+  background: #120606;
   border-radius: 28px 28px 0 0;
   padding: 72px 0 96px;
   box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45);

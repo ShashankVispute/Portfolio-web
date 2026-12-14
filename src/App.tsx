@@ -19,8 +19,7 @@ function CursorGlow() {
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       if (glowRef.current) {
-        glowRef.current.style.left = `${e.clientX}px`;
-        glowRef.current.style.top  = `${e.clientY}px`;
+        glowRef.current.style.transform = `translate3d(${e.clientX - 210}px, ${e.clientY - 210}px, 0)`;
       }
     };
     window.addEventListener('mousemove', onMove, { passive: true });
@@ -42,7 +41,7 @@ function ScrollDotWave() {
 
   /* Hidden at the top (dots stay strictly inside Hero rectangle), fades in across whole page on scroll */
   const rawOpacity = useTransform(scrollY, [vh * 0.45, vh * 0.95], [0, 1]);
-  const opacity = useSpring(rawOpacity, { stiffness: 120, damping: 24 });
+  const opacity = useSpring(rawOpacity, { stiffness: 200, damping: 30, mass: 0.35 });
 
   return (
     <motion.div

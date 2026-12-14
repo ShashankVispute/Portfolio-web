@@ -37,7 +37,7 @@
   justify-content: space-between;
   padding-top: 88px;
   overflow: hidden;
-  background: #090507;
+  background: #080808;
 }
 
 .hero-stage--mobile .hero-landing {
@@ -50,7 +50,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle 540px at 50% 42%, rgba(142, 18, 52, 0.36) 0%, rgba(80, 10, 30, 0.16) 48%, transparent 76%);
+    radial-gradient(circle 540px at 50% 42%, rgba(229, 9, 20, 0.28) 0%, rgba(178, 7, 16, 0.12) 48%, transparent 76%);
   pointer-events: none;
   z-index: 0;
 }
@@ -107,8 +107,8 @@
 
 .hero-landing__skip:hover {
   color: #fff;
-  border-color: #d6456b;
-  background: rgba(158, 25, 59, 0.22);
+  border-color: #e50914;
+  background: rgba(229, 9, 20, 0.22);
 }
 
 /* ── Phase 1: SRV Badge ────────────────────── */
@@ -126,10 +126,10 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #d6456b, #800f2f 65%, #4a0619 100%);
+  background: radial-gradient(circle at 35% 30%, #ff3b46, #e50914 60%, #831010 100%);
   box-shadow:
-    0 0 44px rgba(158, 25, 59, 0.72),
-    0 0 96px rgba(128, 15, 47, 0.42);
+    0 0 44px rgba(229, 9, 20, 0.72),
+    0 0 96px rgba(178, 7, 16, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -284,11 +284,11 @@
 .hero-letter--fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #f3a6b8 0%, #c92a54 45%, #6b0f26 100%);
+  background: linear-gradient(180deg, #ff858b 0%, #e50914 48%, #831010 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 14px 44px rgba(158, 25, 59, 0.42));
+  filter: drop-shadow(0 14px 44px rgba(229, 9, 20, 0.42));
 }
 
 /* Sequential mirror-reflection flash across each letter */
@@ -414,7 +414,7 @@
   inset: 16px 28px 0;
   border-radius: 22px;
   background:
-    radial-gradient(ellipse 80% 90% at 50% 60%, #5b0f22 0%, #24040c 60%, #110307 100%);
+    radial-gradient(ellipse 80% 90% at 50% 60%, rgba(229, 9, 20, 0.34) 0%, #260507 60%, #100405 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
   z-index: 0;
@@ -476,14 +476,14 @@
 }
 
 .hero-name-char--dot {
-  color: #d6456b;
+  color: #e50914;
 }
 
 .hero-landing__role {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
-  color: #d6456b;
+  color: #ff2a36;
   font-weight: 700;
 }
 
@@ -514,15 +514,15 @@
 }
 
 .hero-landing__btn--primary {
-  background: linear-gradient(135deg, #9e193b, #c92a54);
+  background: linear-gradient(135deg, #e50914, #b20710);
   color: #ffffff;
-  box-shadow: 0 8px 26px rgba(158, 25, 59, 0.42);
+  box-shadow: 0 8px 26px rgba(229, 9, 20, 0.42);
 }
 
 .hero-landing__btn--primary:hover {
-  background: linear-gradient(135deg, #b31d43, #d6456b);
+  background: linear-gradient(135deg, #f40612, #e50914);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(158, 25, 59, 0.58);
+  box-shadow: 0 12px 32px rgba(229, 9, 20, 0.58);
 }
 
 .hero-landing__btn--ghost {
@@ -531,8 +531,8 @@
 }
 
 .hero-landing__btn--ghost:hover {
-  border-color: #d6456b;
-  background: rgba(158, 25, 59, 0.16);
+  border-color: #e50914;
+  background: rgba(229, 9, 20, 0.16);
   transform: translateY(-2px);
 }
 
@@ -550,7 +550,7 @@
   position: absolute;
   inset: 10% 10% 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(142, 18, 52, 0.32) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.28) 0%, transparent 70%);
   z-index: 0;
 }
 
@@ -643,7 +643,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: 14px 0;
-  background: rgba(9, 5, 7, 0.9);
+  background: rgba(8, 8, 8, 0.92);
 }
 
 .hero-landing__marquee-track {
@@ -665,7 +665,7 @@
 }
 
 .hero-landing__marquee-star {
-  color: #d6456b;
+  color: #e50914;
   font-size: 0.9rem;
 }
 

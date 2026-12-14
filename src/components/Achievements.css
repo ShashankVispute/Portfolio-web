@@ -1,3 +1,18 @@
+/* ══════════════════════════════════════════════
+   ACHIEVEMENTS — Slides Up Over Projects
+   with 3D Bending Image Choreography
+══════════════════════════════════════════════ */
+.achievements {
+  position: relative;
+  z-index: 20;
+  margin-top: -28px;
+  background: #0a0808;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: clip;
+}
+
 .achievements__list {
   margin-top: 48px;
   display: flex;
@@ -8,7 +23,7 @@
 .achievement-card {
   padding: 24px 28px;
   border-radius: 16px;
-  background: rgba(8, 8, 16, 0.75);
+  background: rgba(14, 12, 14, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -16,6 +31,8 @@
   transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   position: relative;
   z-index: 1;
+  overflow: hidden;
+  perspective: 1100px;
 }
 
 .achievement-card:hover {
@@ -97,12 +114,14 @@
   padding-left: 2px;
 }
 
-/* ── SIH Photo Gallery ────────────────────── */
+/* ── SIH Photo Gallery (3D Bending) ───────── */
 .achievement-card__gallery {
   margin-top: 20px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .achievement-card__gallery--single {
@@ -227,10 +246,12 @@
   .achievement-card {
     padding: 20px;
   }
+
   .achievement-card__tag {
     margin-left: 0;
     font-size: 0.72rem;
   }
+
   .achievement-card__top {
     gap: 12px;
   }
